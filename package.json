@@ -22,5 +22,8 @@
   "license": "MIT",
   "devDependencies": {
     "@pwrs/cem": "^0.11.8"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
   }
 }
