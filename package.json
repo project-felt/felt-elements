@@ -19,5 +19,8 @@
     "accessibility",
     "felt"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@pwrs/cem": "^0.11.8"
+  }
 }
