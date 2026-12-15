@@ -1,0 +1,23 @@
+{
+  "name": "felt-elements",
+  "version": "0.1.0",
+  "description": "Accessible, standards-based web components for the Felt Design System.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "web-components",
+    "design-system",
+    "accessibility",
+    "felt"
+  ],
+  "license": "MIT"
+}
