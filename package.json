@@ -3,15 +3,23 @@
   "version": "0.1.0",
   "description": "Accessible, standards-based web components for the Felt Design System.",
   "type": "module",
-  "main": "./src/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "files": [
-    "src"
+    "dist"
   ],
   "scripts": {
-    "test": "node --test"
+    "build": "tsc",
+    "lint": "eslint .",
+    "test": "wtr",
+    "test:watch": "wtr --watch",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [
     "web-components",
@@ -21,7 +29,14 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "@pwrs/cem": "^0.11.8"
+    "@open-wc/testing": "^4.0.0",
+    "@patternfly/eslint-config-elements": "^4.0.1",
+    "@patternfly/pfe-tools": "^6.0.1",
+    "@pwrs/cem": "^0.11.8",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   },
   "dependencies": {
     "lit": "^3.3.3"
