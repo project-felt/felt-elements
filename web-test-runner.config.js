@@ -1,6 +1,6 @@
 import { pfeTestRunnerConfig } from '@patternfly/pfe-tools/test/config.js';
 
 export default pfeTestRunnerConfig({
-  files: ['test/**/*.spec.ts'],
-  tsconfig: 'tsconfig.json',
+  files: ['elements/**/*.spec.ts'],
+  tsconfig: 'tsconfig.settings.json',
 });

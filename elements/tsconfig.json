@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.settings.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "../dist/elements",
+    "rootDir": "."
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["test"]
+}

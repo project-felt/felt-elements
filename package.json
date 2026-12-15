@@ -3,23 +3,27 @@
   "version": "0.1.0",
   "description": "Accessible, standards-based web components for the Felt Design System.",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/elements/index.js",
+  "types": "./dist/elements/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/elements/index.d.ts",
+      "default": "./dist/elements/index.js"
+    },
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc",
-    "lint": "eslint .",
-    "test": "wtr",
+    "build": "wireit",
+    "lint": "wireit",
+    "test": "wireit",
     "test:watch": "wtr --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc -b --pretty false"
   },
   "keywords": [
     "web-components",
@@ -36,9 +40,49 @@
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "wireit": "^0.14.13"
   },
   "dependencies": {
     "lit": "^3.3.3"
+  },
+  "wireit": {
+    "build": {
+      "dependencies": [
+        "compile"
+      ]
+    },
+    "compile": {
+      "command": "tsc -b",
+      "files": [
+        "elements/**/*.ts",
+        "lib/**/*.ts",
+        "uxdot/**/*.ts",
+        "docs/**/*.ts",
+        "tsconfig.json",
+        "tsconfig.settings.json",
+        "elements/tsconfig.json",
+        "lib/tsconfig.json",
+        "uxdot/tsconfig.json",
+        "docs/tsconfig.json"
+      ],
+      "output": [
+        "dist"
+      ]
+    },
+    "lint": {
+      "command": "eslint .",
+      "files": [
+        "**/*.js",
+        "**/*.ts"
+      ]
+    },
+    "test": {
+      "command": "wtr",
+      "files": [
+        "elements/**/*.spec.ts",
+        "web-test-runner.config.js"
+      ]
+    }
   }
 }
