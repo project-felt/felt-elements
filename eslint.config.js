@@ -15,4 +15,11 @@ export default tseslint.config(
     name: 'felt-elements/ignores',
     ignores: ['dist', 'node_modules', '**/*.json'],
   },
+  {
+    name: 'felt-elements/scripts',
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 );

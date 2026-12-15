@@ -18,4 +18,9 @@ npm run build
 npm run lint
 npm run typecheck
 npm test
+npm run start
+npm run new -- felt-example
 ```
+
+`npm run new` prompts for an element name (or accepts one after `--`). Names
+must start with `felt-`, for example `felt-button`.
