@@ -3,28 +3,44 @@
   "version": "0.1.0",
   "description": "Accessible, standards-based web components for the Felt Design System.",
   "type": "module",
+  "customElements": "custom-elements.json",
   "main": "./dist/elements/index.js",
   "types": "./dist/elements/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/elements/index.d.ts",
-      "default": "./dist/elements/index.js"
-    },
-    "./lib/*": {
-      "types": "./dist/lib/*.d.ts",
-      "default": "./dist/lib/*.js"
-    }
+    ".": "./elements.js",
+    "./lib/*": "./lib/*",
+    "./react/*": "./react/*",
+    "./*": "./elements/*"
+  },
+  "imports": {
+    "#scripts/*": "./scripts/*",
+    "#uxdot/*": "./uxdot/*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "files": [
-    "elements"
+    "dist",
+    "custom-elements.json"
   ],
   "scripts": {
+    "🐒-DEV": "❓ Development aids",
     "build": "wireit",
-    "lint": "wireit",
+    "dev": "wireit",
+    "serve": "wireit",
+    "analyze": "wireit",
     "new": "node scripts/new-element.js",
     "start": "wireit",
+    "🚧-BUILD": "❓ Make packages and artifacts",
+    "🧪-TEST": "❓ Test packages",
     "test": "wireit",
+    "test:ci": "wtr",
     "test:watch": "wtr --watch",
+    "🚚-DIST": "❓ Publish packages",
+    "prepublishOnly": "wireit",
+    "⚙️--UTIL": "❓ Project utilities",
+    "lint": "wireit",
     "typecheck": "tsc -b --pretty false"
   },
   "keywords": [
@@ -34,6 +50,10 @@
     "felt"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/project-felt/felt-elements.git"
+  },
   "devDependencies": {
     "@open-wc/testing": "^4.0.0",
     "@patternfly/eslint-config-elements": "^4.0.1",
@@ -52,8 +72,19 @@
   "wireit": {
     "build": {
       "dependencies": [
+        "analyze",
         "compile"
       ]
+    },
+    "analyze": {
+      "command": "cem generate 'elements/**/*.ts' --exclude 'elements/**/*.spec.ts' --output custom-elements.json",
+      "files": [
+        "package.json",
+        "elements/**/*.ts",
+        "elements/**/*.css",
+        "elements/**/demo/*.html"
+      ],
+      "output": ["custom-elements.json"]
     },
     "compile": {
       "command": "tsc -b",
@@ -95,11 +126,17 @@
       "command": "web-dev-server --root-dir . --open /demo/ --watch",
       "service": true
     },
+    "dev": {
+      "dependencies": ["compile:watch", "serve"]
+    },
     "start": {
       "dependencies": [
         "compile:watch",
         "serve"
       ]
+    },
+    "prepublishOnly": {
+      "dependencies": ["build"]
     }
   }
 }
