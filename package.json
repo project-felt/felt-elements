@@ -16,7 +16,7 @@
     }
   },
   "files": [
-    "dist"
+    "elements"
   ],
   "scripts": {
     "build": "wireit",
