@@ -3,7 +3,7 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "elements/index.js"
+      "path": "index.js"
     }
   ]
 }
