@@ -7,7 +7,26 @@ permissions:
   pull-requests: write
 
 jobs:
+  base-package:
+    name: Check baseline package
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.package.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - id: package
+        run: |
+          if [ -f package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: base-package
+    if: needs.base-package.outputs.exists == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
