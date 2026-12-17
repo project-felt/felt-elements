@@ -1,9 +1,4 @@
 {
   "schemaVersion": "2.1.0",
-  "modules": [
-    {
-      "kind": "javascript-module",
-      "path": "index.js"
-    }
-  ]
+  "modules": []
 }

@@ -2,9 +2,8 @@
   "extends": "../tsconfig.settings.json",
   "compilerOptions": {
     "composite": true,
-    "outDir": "../dist/elements",
     "rootDir": "."
   },
-  "include": ["**/*.ts"],
-  "exclude": ["test"]
+  "include": ["**/*.ts", "../declaration.d.ts"],
+  "exclude": ["test", "**/test", "**/*.spec.ts", "**/*.e2e.ts"]
 }

@@ -13,7 +13,16 @@ export default tseslint.config(
   },
   {
     name: 'felt-elements/ignores',
-    ignores: ['dist', 'node_modules', '**/*.json'],
+    ignores: [
+      'dist',
+      'node_modules',
+      '**/*.json',
+      '**/*.d.ts',
+      'elements/**/*.js',
+      'lib/**/*.js',
+      'uxdot/**/*.js',
+      'docs/**/*.js',
+    ],
   },
   {
     name: 'felt-elements/scripts',

@@ -4,13 +4,8 @@
   "description": "Accessible, standards-based web components for the Felt Design System.",
   "type": "module",
   "customElements": "custom-elements.json",
-  "main": "./dist/elements/index.js",
-  "types": "./dist/elements/index.d.ts",
   "exports": {
-    ".": "./elements.js",
-    "./lib/*": "./lib/*",
-    "./react/*": "./react/*",
-    "./*": "./elements/*"
+    "./lib/*": "./lib/*"
   },
   "imports": {
     "#scripts/*": "./scripts/*",
@@ -21,7 +16,8 @@
     "registry": "https://registry.npmjs.org/"
   },
   "files": [
-    "dist",
+    "elements/**/*.{d.ts,js,map}",
+    "lib/**/*.{d.ts,js,map}",
     "custom-elements.json"
   ],
   "scripts": {
@@ -68,6 +64,8 @@
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "playwright": "^1.57.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "wireit": "^0.14.13"
@@ -109,7 +107,10 @@
         "docs/tsconfig.json"
       ],
       "output": [
-        "dist"
+        "elements/**/*.{d.ts,js,map,tsbuildinfo}",
+        "lib/**/*.{d.ts,js,map,tsbuildinfo}",
+        "uxdot/**/*.{d.ts,js,map,tsbuildinfo}",
+        "docs/**/*.{d.ts,js,map,tsbuildinfo}"
       ]
     },
     "compile:watch": {
@@ -117,10 +118,26 @@
       "service": true
     },
     "lint": {
+      "dependencies": [
+        "eslint",
+        "stylelint"
+      ]
+    },
+    "eslint": {
       "command": "eslint .",
       "files": [
         "**/*.js",
         "**/*.ts"
+      ]
+    },
+    "stylelint": {
+      "command": "stylelint 'elements/**/*.css' 'lib/**/*.css' 'docs/**/*.css' 'uxdot/**/*.css' --allow-empty-input",
+      "files": [
+        "elements/**/*.css",
+        "lib/**/*.css",
+        "docs/**/*.css",
+        "uxdot/**/*.css",
+        "stylelint.config.js"
       ]
     },
     "test": {

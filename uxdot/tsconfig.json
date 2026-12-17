@@ -2,7 +2,6 @@
   "extends": "../tsconfig.settings.json",
   "compilerOptions": {
     "composite": true,
-    "outDir": "../dist/uxdot",
     "rootDir": "."
   },
   "include": ["**/*.ts"]
