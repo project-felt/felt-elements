@@ -60,6 +60,7 @@
     "@patternfly/eslint-config-elements": "^4.0.1",
     "@patternfly/pfe-tools": "^6.0.1",
     "@pwrs/cem": "^0.11.8",
+    "@types/mocha": "^10.0.10",
     "eslint": "^9.39.5",
     "globals": "^17.15.0",
     "playwright": "^1.57.0",
