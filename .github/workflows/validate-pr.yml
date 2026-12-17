@@ -18,7 +18,9 @@ jobs:
         with:
           script: |
             const title = context.payload.pull_request.title;
-            const match = title.match(/^(feat|fix|chore|docs|style)(?:\([^)]+\))?!?: .+/);
+            const match = title.match(
+              /^(feat|fix|chore|docs|style|refactor|test|perf|build|ci|revert)(?:\([^)]+\))?!?: .+/,
+            );
 
             if (!match) {
               core.setFailed('PR titles must use conventional commits, for example: feat: add felt-button');
