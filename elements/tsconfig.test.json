@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.settings.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "types": ["mocha"]
+  },
+  "include": ["test/**/*.ts", "*/test/**/*.ts"],
+  "references": [{ "path": "./tsconfig.json" }]
+}

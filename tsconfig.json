@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./elements" },
+    { "path": "./elements/tsconfig.test.json" },
+    { "path": "./lib" },
+    { "path": "./docs" }
+  ]
+}

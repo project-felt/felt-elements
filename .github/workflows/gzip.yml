@@ -1,0 +1,41 @@
+name: Compressed Size
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  base-package:
+    name: Check baseline package
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.package.outputs.exists }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+      - id: package
+        run: |
+          if [ -f package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: base-package
+    if: needs.base-package.outputs.exists == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: preactjs/compressed-size-action@v2
+        with:
+          build-script: build
+          clean-script: clean
+          pattern: ./dist/**/*.js

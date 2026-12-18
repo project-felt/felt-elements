@@ -1,0 +1,25 @@
+sourceControlRootUrl: https://github.com/project-felt/felt-elements/tree/main/
+generate:
+  files:
+    - ./elements/*/*.ts
+  exclude:
+    - './**/*.test.ts'
+    - './**/*.spec.ts'
+    - './**/*.e2e.ts'
+  output: custom-elements.json
+  noDefaultExcludes: false
+  demoDiscovery:
+    fileGlob: 'elements/*/demo/*.html'
+    urlPattern: '/elements/:tag/demo/:demo.html'
+    urlTemplate: '/elements/{{.tag | alias}}/demo/{{.demo | slug}}.html'
+serve:
+  port: 8000
+  transforms:
+    css:
+      include:
+        - 'elements/*/*.css'
+      exclude:
+        - 'elements/*/*-lightdom*.css'
+  watchIgnore:
+    - '_site/**'
+    - 'node_modules/**'
