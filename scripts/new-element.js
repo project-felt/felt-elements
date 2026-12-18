@@ -52,14 +52,14 @@ async function main() {
 
   await Promise.all([
     writeFile(join(elementDirectory, `${elementName}.ts`), `import { LitElement, html } from 'lit';
+import { customElement } from 'lit/decorators/custom-element.js';
 
+@customElement('${elementName}')
 export class ${className} extends LitElement {
   render() {
     return html\`<slot></slot>\`;
   }
 }
-
-customElements.define('${elementName}', ${className});
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -78,18 +78,19 @@ describe('<${elementName}>', function() {
   });
 });
 `),
-    writeFile(join(elementDirectory, 'demo', 'index.html'), `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${className} demo</title>
-    <script type="module" src="../${elementName}.js"></script>
-  </head>
-  <body>
-    <${elementName}>${className}</${elementName}>
-  </body>
-</html>
+    writeFile(join(elementDirectory, 'demo', 'index.html'), `<${elementName}>
+  ${className}
+</${elementName}>
+
+<script type="module">
+  import '../${elementName}.js';
+</script>
+
+<style>
+  ${elementName} {
+    margin: 1em;
+  }
+</style>
 `),
   ]);
 

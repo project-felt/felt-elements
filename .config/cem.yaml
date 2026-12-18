@@ -10,7 +10,8 @@ generate:
   noDefaultExcludes: false
   demoDiscovery:
     fileGlob: 'elements/*/demo/*.html'
-    urlPattern: ':tag/demo/:demo.html'
+    urlPattern: '/elements/:tag/demo/:demo.html'
+    urlTemplate: '/elements/{{.tag | alias}}/demo/{{.demo | slug}}.html'
 serve:
   port: 8000
   transforms:
