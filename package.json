@@ -8,8 +8,7 @@
     "./lib/*": "./lib/*"
   },
   "imports": {
-    "#scripts/*": "./scripts/*",
-    "#uxdot/*": "./uxdot/*"
+    "#scripts/*": "./scripts/*"
   },
   "publishConfig": {
     "access": "public",
@@ -98,19 +97,16 @@
       "files": [
         "elements/**/*.ts",
         "lib/**/*.ts",
-        "uxdot/**/*.ts",
         "docs/**/*.ts",
         "tsconfig.json",
         "tsconfig.settings.json",
         "elements/tsconfig.json",
         "lib/tsconfig.json",
-        "uxdot/tsconfig.json",
         "docs/tsconfig.json"
       ],
       "output": [
         "elements/**/*.{d.ts,js,map,tsbuildinfo}",
         "lib/**/*.{d.ts,js,map,tsbuildinfo}",
-        "uxdot/**/*.{d.ts,js,map,tsbuildinfo}",
         "docs/**/*.{d.ts,js,map,tsbuildinfo}"
       ]
     },
@@ -128,12 +124,11 @@
       ]
     },
     "stylelint": {
-      "command": "stylelint 'elements/**/*.css' 'lib/**/*.css' 'docs/**/*.css' 'uxdot/**/*.css' --allow-empty-input",
+      "command": "stylelint 'elements/**/*.css' 'lib/**/*.css' 'docs/**/*.css' --allow-empty-input",
       "files": [
         "elements/**/*.css",
         "lib/**/*.css",
         "docs/**/*.css",
-        "uxdot/**/*.css",
         "stylelint.config.js"
       ]
     },

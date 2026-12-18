@@ -14,11 +14,6 @@ lib/**/*.d.ts.map
 lib/**/*.js
 lib/**/*.js.map
 lib/**/*.tsbuildinfo
-uxdot/**/*.d.ts
-uxdot/**/*.d.ts.map
-uxdot/**/*.js
-uxdot/**/*.js.map
-uxdot/**/*.tsbuildinfo
 docs/**/*.d.ts
 docs/**/*.d.ts.map
 docs/**/*.js

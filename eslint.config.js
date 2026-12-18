@@ -20,7 +20,6 @@ export default tseslint.config(
       '**/*.d.ts',
       'elements/**/*.js',
       'lib/**/*.js',
-      'uxdot/**/*.js',
       'docs/**/*.js',
     ],
   },

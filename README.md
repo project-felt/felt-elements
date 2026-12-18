@@ -5,7 +5,6 @@ Felt Elements is a reusable library of accessible, standards-based web component
 
 - `elements/` — public web components and their unit tests.
 - `lib/` — shared component utilities.
-- `uxdot/` — internal UX and documentation helpers.
 - `docs/` — build-time documentation modules.
 
 Each directory is a TypeScript project reference. `npm run build` compiles the
