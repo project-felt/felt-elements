@@ -1,4 +1,58 @@
 {
   "schemaVersion": "2.1.0",
-  "modules": []
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "elements/felt-button/felt-button.js",
+      "declarations": [
+        {
+          "name": "FeltButton",
+          "summary": "Provides a Felt button component for labelled actions.",
+          "description": "Provides the initial Felt button component for validating component-library\nintegration and documentation.\n\nUse this element when an action needs Felt button presentation. Consumers\nMUST provide accessible text or equivalent naming content through the\ndefault slot.",
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "source": {
+            "href": "https://github.com/project-felt/felt-elements/tree/main/elements/felt-button/felt-button.ts#L15"
+          },
+          "kind": "class",
+          "tagName": "felt-button",
+          "slots": [
+            {
+              "name": "",
+              "description": "Accessible text or content that names the button."
+            }
+          ],
+          "demos": [
+            {
+              "url": "/elements/felt-button/demo/index.html",
+              "source": {
+                "href": "https://github.com/project-felt/felt-elements/tree/main/elements/felt-button/demo/index.html"
+              }
+            }
+          ],
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "felt-button",
+          "declaration": {
+            "name": "FeltButton",
+            "module": "elements/felt-button/felt-button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FeltButton",
+          "declaration": {
+            "name": "FeltButton",
+            "module": "elements/felt-button/felt-button.js"
+          }
+        }
+      ]
+    }
+  ]
 }
