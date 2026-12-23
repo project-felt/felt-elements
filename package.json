@@ -31,7 +31,7 @@
     "🚧-BUILD": "❓ Make packages and artifacts",
     "🧪-TEST": "❓ Test packages",
     "test": "wireit",
-    "test:ci": "wtr",
+    "test:ci": "node scripts/run-tests.js",
     "test:watch": "wtr --watch",
     "🚚-DIST": "❓ Publish packages",
     "changeset": "changeset",
@@ -134,8 +134,9 @@
       ]
     },
     "test": {
-      "command": "wtr",
+      "command": "node scripts/run-tests.js",
       "files": [
+        "scripts/run-tests.js",
         "elements/**/*.spec.ts",
         "web-test-runner.config.js"
       ]

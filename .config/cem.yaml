@@ -2,6 +2,7 @@ sourceControlRootUrl: https://github.com/project-felt/felt-elements/tree/main/
 generate:
   files:
     - ./elements/*/*.ts
+    - ./lib/index.ts
   exclude:
     - './**/*.test.ts'
     - './**/*.spec.ts'
