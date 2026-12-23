@@ -8,9 +8,6 @@
     "./elements/*": "./elements/*",
     "./lib/*": "./lib/*"
   },
-  "imports": {
-    "#scripts/*": "./scripts/*"
-  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
