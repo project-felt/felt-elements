@@ -5,6 +5,7 @@
   "type": "module",
   "customElements": "custom-elements.json",
   "exports": {
+    "./elements/*": "./elements/*",
     "./lib/*": "./lib/*"
   },
   "imports": {

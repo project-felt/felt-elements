@@ -38,4 +38,4 @@ jobs:
         with:
           build-script: build
           clean-script: clean
-          pattern: ./dist/**/*.js
+          pattern: '{./elements/**/*.js,./lib/**/*.js}'
