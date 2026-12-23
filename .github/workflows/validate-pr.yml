@@ -1,0 +1,41 @@
+name: Validate PR
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    name: Validate title and changeset
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate release metadata
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = context.payload.pull_request.title;
+            const match = title.match(
+              /^(feat|fix|chore|docs|style|refactor|test|perf|build|ci|revert)(?:\([^)]+\))?!?: .+/,
+            );
+
+            if (!match) {
+              core.setFailed('PR titles must use conventional commits, for example: feat: add felt-button');
+              return;
+            }
+
+            if (match[1] === 'feat' || match[1] === 'fix') {
+              const files = await github.paginate(github.rest.pulls.listFiles, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.issue.number,
+              });
+              const hasChangeset = files.some(file => /^\.changeset\/[^/]+\.md$/.test(file.filename));
+
+              if (!hasChangeset) {
+                core.setFailed('Feature and fix PRs must include a changeset. Run: npm run changeset');
+              }
+            }
